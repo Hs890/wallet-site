@@ -67,6 +67,14 @@
   html {
     scroll-behavior: smooth;
   }
+  /* No background scrolling while the cart or a full screen photo is open */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  dialog,
+  dialog * {
+    overscroll-behavior: contain;
+  }
   /* Soft warm glow behind the page, so the glass has something to blur. */
   body {
     @apply bg-background font-sans text-foreground antialiased;

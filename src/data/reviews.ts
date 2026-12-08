@@ -1,5 +1,5 @@
-// SAMPLE reviews, only to show the design. Replace them with real customer reviews
-// before launch, then set `sample: false` (this removes the "Sample review" label).
+// Customer reviews. Only add real ones. `sample: true` shows a "Sample review" label;
+// an empty city is simply not shown.
 export type Review = {
   name: string
   city: string
@@ -9,7 +9,7 @@ export type Review = {
 }
 
 export const reviews: Review[] = [
-  { name: 'Customer Name', city: 'Lahore', rating: 5, text: 'The leather feels premium and the stitching is very neat. It fits easily in my pocket.', sample: true },
-  { name: 'Customer Name', city: 'Karachi', rating: 5, text: 'Ordering on WhatsApp was quick and simple. The wallet looks just like the photos.', sample: true },
-  { name: 'Customer Name', city: 'Gujranwala', rating: 5, text: 'Bought it as a gift and it was loved. Elegant design with enough card slots.', sample: true },
+  { name: 'Subhan', city: '', rating: 5, text: 'Good quality and neat finishing. Happy with my wallet.', sample: false },
+  { name: 'Saad', city: '', rating: 5, text: 'Easy to order and the service was friendly.', sample: false },
+  { name: 'Umer', city: '', rating: 5, text: 'Simple, smart design. Great for daily use.', sample: false },
 ]

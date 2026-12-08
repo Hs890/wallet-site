@@ -14,7 +14,7 @@ function ReviewCard({ review }: { review: Review }) {
       </div>
       <blockquote className="flex-1 text-lg leading-relaxed">{review.text}</blockquote>
       <figcaption className="border-t border-white/15 pt-4 text-sm">
-        <span className="font-bold">{review.name}</span> <span className="opacity-60">· {review.city}</span>
+        <span className="font-bold">{review.name}</span> {review.city && <span className="opacity-60">· {review.city}</span>}
         {review.sample && <span className="eyebrow mt-2 block text-gold">Sample review</span>}
       </figcaption>
     </figure>
