@@ -4,6 +4,7 @@ import { checkAdmin, requireAdmin } from './admin'
 import { mutation, query } from './_generated/server'
 
 const MAX_WAITING = 200 // stops somebody flooding the database
+const MAX_WAITING_PER_EMAIL = 3
 
 export const add = mutation({
   args: { productId: v.string(), name: v.string(), email: v.string(), rating: v.number(), text: v.string() },
@@ -20,6 +21,9 @@ export const add = mutation({
     if (!product?.published) throw new ConvexError('Product not found.')
     const waiting = await ctx.db.query('reviews').withIndex('by_approved', (q) => q.eq('approved', false)).take(MAX_WAITING)
     if (waiting.length >= MAX_WAITING) throw new ConvexError('Reviews are busy right now. Please try later.')
+    if (waiting.filter((r) => r.email === email).length >= MAX_WAITING_PER_EMAIL) {
+      throw new ConvexError('Your earlier reviews are still waiting to be checked.')
+    }
 
     await ctx.db.insert('reviews', { productId: args.productId, name, email, rating: args.rating, text, approved: false })
   },

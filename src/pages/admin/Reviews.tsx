@@ -74,7 +74,7 @@ export default function Reviews() {
                 <span className="text-sm text-muted-foreground">{new Date(r._creationTime).toLocaleDateString()}</span>
                 {!r.approved && <span className="eyebrow text-primary">Waiting</span>}
               </div>
-              {r.email && <a href={`mailto:${r.email}`} className="mt-1 block break-all text-sm font-bold underline">{r.email}</a>}
+              {r.email && <a href={`mailto:${encodeURIComponent(r.email).replace('%40', '@')}`} className="mt-1 block break-all text-sm font-bold underline">{r.email}</a>}
               <p className="mt-1 text-sm">
                 {product ? <Link to={`/product/${product.slug}`} className="underline">{product.name}</Link> : 'Deleted product'}
               </p>
