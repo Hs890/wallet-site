@@ -49,6 +49,7 @@ export const infoPages: Record<string, InfoPage> = {
       { heading: 'What we receive', text: 'Your name, phone and address reach us inside the WhatsApp message you send.' },
       { heading: 'How we use it', text: 'Only to confirm, deliver and support your order.' },
       { heading: 'What this website stores', text: 'Your cart is saved in your own browser. The website does not keep a record of your orders.' },
+      { heading: 'Product reviews', text: 'If you write a review, we save your name, email, rating and review. Your name and review may be shown on the website. Your email is only seen by our shop. Message us if you want your review removed.' },
     ],
   },
   '/faq': {

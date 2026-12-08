@@ -19,6 +19,7 @@ const Dashboard = lazy(() => import('@/pages/admin/Dashboard'))
 const Login = lazy(() => import('@/pages/admin/Login'))
 const ProductForm = lazy(() => import('@/pages/admin/ProductForm'))
 const Products = lazy(() => import('@/pages/admin/Products'))
+const Reviews = lazy(() => import('@/pages/admin/Reviews'))
 const Settings = lazy(() => import('@/pages/admin/Settings'))
 
 export default function App() {
@@ -48,6 +49,7 @@ export default function App() {
           <Route path="products/new" element={<ProductForm />} />
           <Route path="products/:id" element={<ProductForm />} />
           <Route path="categories" element={<Categories />} />
+          <Route path="reviews" element={<Reviews />} />
           <Route path="settings" element={<Settings />} />
         </Route>
       </Routes>

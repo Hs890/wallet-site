@@ -35,5 +35,20 @@ export const settings = v.object({
   email: v.string(),
   address: v.string(),
   heroImage: v.string(),
+  slides: v.optional(v.array(v.object({ image: v.string(), eyebrow: v.string(), title: v.string(), accent: v.string(), text: v.string(), to: v.string() }))),
+  slideSeconds: v.optional(v.number()), // 0 = the photos do not move by themselves
+  aboutImage: v.optional(v.string()),
+  contactImage: v.optional(v.string()),
   lowStock: v.optional(v.number()),
+  social: v.optional(v.object({ facebook: v.string(), instagram: v.string(), tiktok: v.string(), youtube: v.string() })),
+})
+
+export const review = v.object({
+  productId: v.string(),
+  name: v.string(),
+  rating: v.number(),
+  text: v.string(),
+  approved: v.boolean(),
+  email: v.optional(v.string()), // private: only the admin sees it. The add function requires it.
+  reply: v.optional(v.string()), // the shop's answer, shown under the review
 })

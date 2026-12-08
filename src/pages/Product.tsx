@@ -2,6 +2,7 @@ import { WhatsappLogoIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import ButtonLink from '@/components/common/ButtonLink'
+import ColorDot from '@/components/common/ColorDot'
 import EmptyState from '@/components/common/EmptyState'
 import Price from '@/components/common/Price'
 import ProductGrid from '@/components/common/ProductGrid'
@@ -9,7 +10,9 @@ import QuantityPicker from '@/components/common/QuantityPicker'
 import Section from '@/components/common/Section'
 import ProductGallery from '@/components/product/ProductGallery'
 import ProductInfo from '@/components/product/ProductInfo'
+import ProductReviews from '@/components/product/ProductReviews'
 import PurchaseInfo from '@/components/product/PurchaseInfo'
+import RatingSummary from '@/components/product/RatingSummary'
 import { Button } from '@/components/ui/button'
 import { usePublishedProducts } from '@/hooks'
 import { finalPrice, formatPrice } from '@/lib/format'
@@ -28,6 +31,7 @@ function ProductDetails({ product }: { product: Product }) {
   const category = useCatalog((s) => s.categories.find((c) => c.slug === product.category))
   const [color, setColor] = useState(product.colors[0] ?? '')
   const [qty, setQty] = useState(1)
+  const [showReviews, setShowReviews] = useState(false)
 
   const ask = () =>
     openWhatsApp(whatsapp, `Hello, I want to ask about "${product.name}" (${formatPrice(finalPrice(product))}).\n${window.location.href}`)
@@ -42,17 +46,24 @@ function ProductDetails({ product }: { product: Product }) {
         {' / '}{product.name}
       </nav>
 
-      <div className="grid items-start gap-8 lg:grid-cols-[7fr_5fr]">
-        <ProductGallery images={product.images} name={product.name} />
+      <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
+        {/* on computers the photos stay in view while the details scroll */}
+        <div className="min-w-0 lg:sticky lg:top-24">
+          <ProductGallery images={product.images} name={product.name} />
+        </div>
 
-        <div className="glass space-y-5 rounded-3xl p-6 md:p-8">
-          {category && <p className="eyebrow text-primary">{category.name}</p>}
+        <div className="min-w-0 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="eyebrow text-primary">{category?.name}</p>
+            <RatingSummary productId={product.id} onClick={() => setShowReviews(true)} />
+          </div>
           <h1 className="heading">{product.name}</h1>
-          <Price product={product} className="text-2xl text-primary" />
-          {product.salePrice !== null && (
-            <p className="text-sm font-bold">You save {formatPrice(product.price - product.salePrice)}</p>
-          )}
-          {product.description && <p className="text-muted-foreground">{product.description}</p>}
+          <div>
+            <Price product={product} className="text-2xl text-primary" />
+            {product.salePrice !== null && (
+              <p className="text-sm font-bold">You save {formatPrice(product.price - product.salePrice)}</p>
+            )}
+          </div>
           <p className="flex items-center gap-2 text-sm font-semibold">
             <span className={`size-2 rounded-full ${product.inStock ? 'bg-primary' : 'bg-muted-foreground'}`} />
             {!product.inStock ? 'Out of stock' : isLowStock(product, settings) ? `Only ${product.stock} left` : 'In stock'}
@@ -64,7 +75,7 @@ function ProductDetails({ product }: { product: Product }) {
               <div className="flex flex-wrap gap-2">
                 {product.colors.map((c) => (
                   <Button key={c} variant={c === color ? 'default' : 'outline'} onClick={() => setColor(c)}>
-                    {c}
+                    <ColorDot name={c} /> {c}
                   </Button>
                 ))}
               </div>
@@ -90,6 +101,7 @@ function ProductDetails({ product }: { product: Product }) {
       </div>
 
       <ProductInfo product={product} category={category?.name} />
+      <ProductReviews productId={product.id} open={showReviews} onToggle={() => setShowReviews(!showReviews)} />
     </>
   )
 }

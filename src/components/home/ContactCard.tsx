@@ -7,7 +7,7 @@ import { photos } from '@/data/photos'
 import { useCatalog } from '@/store/catalog'
 
 export default function ContactCard() {
-  const { whatsapp, phone, email, address } = useCatalog((s) => s.settings)
+  const { whatsapp, phone, email, address, contactImage } = useCatalog((s) => s.settings)
   const details = [
     { icon: WhatsappLogoIcon, label: 'WhatsApp', value: whatsapp },
     { icon: PhoneIcon, label: 'Phone', value: phone },
@@ -20,7 +20,7 @@ export default function ContactCard() {
     <Container className="py-14 md:py-20">
       <div className="grid overflow-hidden rounded-[1.75rem] bg-foreground bg-[radial-gradient(34rem_26rem_at_100%_0%,color-mix(in_srgb,var(--brown)_50%,transparent),transparent)] text-background shadow-2xl lg:grid-cols-2">
         <Photo
-          src={photos.contact}
+          src={contactImage || photos.contact}
           loading="lazy"
           className="h-full max-h-96 w-full object-cover lg:max-h-none"
           fallback={<div className="max-h-96 bg-muted p-10"><WalletArt /></div>}

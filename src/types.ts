@@ -31,6 +31,15 @@ export type Product = {
   createdAt: string
 }
 
+export interface Slide {
+  image: string
+  eyebrow: string
+  title: string
+  accent: string
+  text: string
+  to: string // page opened by "Shop Now"
+}
+
 export type Settings = {
   whatsapp: string
   shopCity: string
@@ -39,8 +48,13 @@ export type Settings = {
   phone: string
   email: string
   address: string
+  slides?: Slide[]
+  slideSeconds?: number // 0 = no automatic scrolling
+  aboutImage?: string
+  contactImage?: string
   heroImage: string
   lowStock?: number // warn the admin at this quantity
+  social?: { facebook: string; instagram: string; tiktok: string; youtube: string }
 }
 
 export type CartItem = {

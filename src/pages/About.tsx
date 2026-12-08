@@ -7,6 +7,7 @@ import Section from '@/components/common/Section'
 import WalletArt from '@/components/common/WalletArt'
 import { photos } from '@/data/photos'
 import { siteName } from '@/data/site'
+import { useCatalog } from '@/store/catalog'
 
 const values = [
   { icon: WalletIcon, title: 'Useful design', text: 'A wallet should hold what you need and still sit comfortably in your pocket.' },
@@ -24,6 +25,8 @@ const care = [
 const steps = ['Choose a wallet and add it to your cart.', 'Enter your name and delivery address.', 'Send the ready message on WhatsApp.', 'We confirm your order and deliver it.']
 
 export default function About() {
+  const photo = useCatalog((s) => s.settings.aboutImage) || photos.about
+
   return (
     <>
       <div className="grid items-center gap-8 lg:grid-cols-2">
@@ -41,7 +44,7 @@ export default function About() {
           <ButtonLink to="/shop">Shop wallets</ButtonLink>
         </div>
         <Photo
-          src={photos.about}
+          src={photo}
           alt="Leather wallet on a wooden desk"
           className="w-full rounded-lg shadow-2xl"
           fallback={<div className="aspect-3/2 rounded-lg bg-muted p-10"><WalletArt /></div>}

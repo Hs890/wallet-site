@@ -3,19 +3,23 @@ import ButtonLink from '@/components/common/ButtonLink'
 import Container from '@/components/common/Container'
 import Photo from '@/components/common/Photo'
 import Slider from '@/components/common/Slider'
-import { slides } from '@/data/slides'
+import { slides as defaultSlides } from '@/data/slides'
+import { DEFAULT_SLIDE_SECONDS, heroSlides } from '@/lib/hero'
 import { useCatalog } from '@/store/catalog'
 
 export default function Hero() {
-  const banner = useCatalog((s) => s.settings.heroImage)
+  const settings = useCatalog((s) => s.settings)
+  const added = heroSlides(settings).filter((s) => s.image) // a slide without a photo waits until it has one
+  const slides = added.length ? added : defaultSlides
+  const seconds = settings.slideSeconds ?? DEFAULT_SLIDE_SECONDS
 
   return (
-    <Slider label="Featured collections" loop autoPlay dots className="mt-3 bg-foreground pb-4 text-white">
+    <Slider label="Featured collections" loop autoPlay={seconds > 0} seconds={seconds} dots className="mt-3 bg-foreground pb-4 text-white">
       {slides.map((slide, i) => (
-        <div key={slide.title} className="relative flex h-full flex-col bg-[radial-gradient(40rem_30rem_at_75%_40%,color-mix(in_srgb,var(--brown)_45%,transparent),transparent)] lg:min-h-[38rem] lg:justify-center">
+        <div key={i} className="relative flex h-full flex-col bg-[radial-gradient(40rem_30rem_at_75%_40%,color-mix(in_srgb,var(--brown)_45%,transparent),transparent)] lg:min-h-[38rem] lg:justify-center">
           {/* The left edge fades out on desktop */}
           <Photo
-            src={i === 0 && banner ? banner : slide.image}
+            src={slide.image}
             className="aspect-3/2 w-full object-cover lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:h-full lg:w-[68%] lg:mask-[linear-gradient(to_right,transparent,black_45%)]"
           />
           <Container className="relative py-10">

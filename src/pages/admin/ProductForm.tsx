@@ -3,6 +3,7 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import ButtonLink from '@/components/common/ButtonLink'
 import AdminCard from '@/components/admin/AdminCard'
 import AdminHeader from '@/components/admin/AdminHeader'
+import ColorPicker from '@/components/admin/ColorPicker'
 import Toggle from '@/components/admin/Toggle'
 import { Field, TextField } from '@/components/common/Field'
 import ImageInput from '@/components/common/ImageInput'
@@ -34,7 +35,6 @@ export default function ProductForm() {
   const { products, categories, saveProduct } = useCatalog()
   const existing = products.find((p) => p.id === id)
   const [product, setProduct] = useState(existing ?? emptyProduct)
-  const [colors, setColors] = useState(product.colors.join(', '))
   const { busy, error, run } = useAction()
 
   if (id && !existing) return <Navigate to="/admin/products" replace />
@@ -50,7 +50,6 @@ export default function ProductForm() {
         slug: product.slug || uniqueSlug(product.name, products.map((p) => p.slug)),
         createdAt: product.createdAt || new Date().toISOString(),
         inStock: product.stock === undefined ? product.inStock : product.stock > 0,
-        colors: colors.split(',').map((c) => c.trim()).filter(Boolean),
       }),
     )
     if (ok) navigate('/admin/products')
@@ -113,7 +112,7 @@ export default function ProductForm() {
           </AdminCard>
 
           <AdminCard title="Details">
-            <Field label="Colors (comma separated)" placeholder="Black, Brown" value={colors} onChange={(e) => setColors(e.target.value)} />
+            <ColorPicker value={product.colors} onChange={(colors) => update({ colors })} />
             <TextField
               label="Specifications (one per line, e.g. Material: Cow leather)"
               value={product.specs}

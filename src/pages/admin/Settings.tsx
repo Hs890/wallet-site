@@ -1,18 +1,32 @@
+import { ImagesIcon, LockKeyIcon, StorefrontIcon, TruckIcon } from '@phosphor-icons/react'
 import { useState, type SubmitEvent } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import AdminCard from '@/components/admin/AdminCard'
 import AdminHeader from '@/components/admin/AdminHeader'
 import ChangePassword from '@/components/admin/ChangePassword'
 import Toggle from '@/components/admin/Toggle'
 import { Field } from '@/components/common/Field'
-import ImageInput from '@/components/common/ImageInput'
 import RatesFields from '@/components/common/RatesFields'
 import SelectField from '@/components/common/SelectField'
 import { useAction } from '@/components/common/useAction'
 import { Button } from '@/components/ui/button'
 import { noRates, provinces } from '@/lib/shipping'
+import PhotoPicker from '@/components/admin/PhotoPicker'
+import SlidesEditor from '@/components/admin/SlidesEditor'
+import { photos } from '@/data/photos'
+import { DEFAULT_SLIDE_SECONDS, heroSlides } from '@/lib/hero'
+import { isPageOn, socials } from '@/lib/social'
 import { DEFAULT_LOW_STOCK, STOCK_ENABLED } from '@/lib/stock'
+import { cn } from '@/lib/utils'
 import { useCatalog } from '@/store/catalog'
 import type { Settings } from '@/types'
+
+const tabs = [
+  { key: 'shop', label: 'Shop', icon: StorefrontIcon },
+  { key: 'delivery', label: 'Delivery', icon: TruckIcon },
+  { key: 'website', label: 'Website', icon: ImagesIcon },
+  { key: 'password', label: 'Password', icon: LockKeyIcon },
+]
 
 export default function SettingsPage() {
   const { settings, products, saveSettings, saveProduct } = useCatalog()
@@ -22,6 +36,10 @@ export default function SettingsPage() {
   const [form, setForm] = useState(settings)
   const [saved, setSaved] = useState(false)
   const { busy, error, run } = useAction()
+  // the open tab is kept in the address, so the dashboard can link straight to one
+  const [params, setParams] = useSearchParams()
+  const tab = tabs.find((t) => t.key === params.get('tab'))?.key ?? 'shop'
+  const setTab = (key: string) => setParams({ tab: key }, { replace: true })
 
   const update = (changes: Partial<Settings>) => {
     setForm((f) => ({ ...f, ...changes }))
@@ -39,64 +57,129 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="max-w-3xl space-y-4">
+    <div className="max-w-5xl">
       <AdminHeader title="Settings" />
 
-      <form onSubmit={submit} className="space-y-4">
-        <AdminCard title="Orders" hint="Customer orders are sent to this number.">
-          <Field label="WhatsApp number" placeholder="03XXXXXXXXX" value={form.whatsapp} onChange={(e) => update({ whatsapp: e.target.value })} />
-        </AdminCard>
-
-        <AdminCard title="Shipping" hint="Your location decides which delivery rate a customer gets.">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <SelectField label="Shop province" placeholder="Select" options={provinces} value={form.shopProvince} onChange={(e) => update({ shopProvince: e.target.value })} />
-            <Field label="Shop city" placeholder="e.g. Gujranwala" value={form.shopCity} onChange={(e) => update({ shopCity: e.target.value })} />
-          </div>
-          <RatesFields
-            title="Delivery charges for all products"
-            hint="Empty = confirmed on WhatsApp."
-            value={form.shipping}
-            onChange={(shipping) => update({ shipping })}
-          />
-          {custom.length > 0 && (
-            <Toggle
-              label={`Apply to all (${custom.length} product(s) have their own charges, they will be removed)`}
-              checked={applyAll}
-              onChange={setApplyAll}
-            />
-          )}
-        </AdminCard>
-
-        {STOCK_ENABLED && (
-          <AdminCard title="Stock" hint="Products at or below this quantity are shown as low stock.">
-            <Field
-              label="Low stock limit" type="number" min={0} step={1}
-              value={form.lowStock ?? DEFAULT_LOW_STOCK}
-              onChange={(e) => update({ lowStock: Number(e.target.value) })}
-            />
-          </AdminCard>
-        )}
-
-        <AdminCard title="Contact details">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Phone" value={form.phone} onChange={(e) => update({ phone: e.target.value })} />
-            <Field label="Email" type="email" value={form.email} onChange={(e) => update({ email: e.target.value })} />
-          </div>
-          <Field label="Address" value={form.address} onChange={(e) => update({ address: e.target.value })} />
-        </AdminCard>
-
-        <AdminCard title="Home page banner">
-          <ImageInput label="Replaces the first slide photo" value={form.heroImage ? [form.heroImage] : []} onChange={([heroImage = '']) => update({ heroImage })} />
-        </AdminCard>
-
-        <div className="sticky bottom-2 flex items-center gap-4 rounded-lg border bg-card p-3 shadow-lg">
-          <Button type="submit" size="xl" disabled={busy}>{busy ? 'Saving…' : 'Save settings'}</Button>
-          {saved && <p className="font-semibold text-primary" role="status">Saved.</p>}
-          {error && <p className="font-bold" role="alert">{error}</p>}
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[13rem_1fr] lg:gap-6">
+        <div role="tablist" className="grid grid-cols-4 gap-1 rounded-2xl border bg-card p-1.5 lg:sticky lg:top-4 lg:grid-cols-1">
+          {tabs.map(({ key, label, icon: Icon }) => (
+            <button
+              key={key}
+              type="button"
+              role="tab"
+              aria-selected={tab === key}
+              onClick={() => setTab(key)}
+              className={cn(
+                'flex flex-col items-center gap-1 rounded-xl px-1 py-2 text-xs font-bold lg:flex-row lg:gap-3 lg:px-3 lg:py-3 lg:text-sm',
+                tab === key ? 'bg-foreground text-background' : 'hover-brand',
+              )}
+            >
+              <Icon size={20} /> {label}
+            </button>
+          ))}
         </div>
-      </form>
 
-      <ChangePassword />
+        <div className="min-w-0 space-y-4">
+          <form onSubmit={submit} className="space-y-4" hidden={tab === 'password'}>
+            <div className="space-y-4" hidden={tab !== 'shop'} onInvalidCapture={() => setTab('shop')}>
+              <AdminCard title="Orders" hint="Customer orders are sent to this number.">
+                <Field label="WhatsApp number" placeholder="03XXXXXXXXX" value={form.whatsapp} onChange={(e) => update({ whatsapp: e.target.value })} />
+              </AdminCard>
+
+              <AdminCard title="Contact details">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Field label="Phone" value={form.phone} onChange={(e) => update({ phone: e.target.value })} />
+                  <Field label="Email" type="email" value={form.email} onChange={(e) => update({ email: e.target.value })} />
+                </div>
+                <Field label="Address" value={form.address} onChange={(e) => update({ address: e.target.value })} />
+              </AdminCard>
+
+              <AdminCard title="Social media" hint="Paste your page links. An icon appears in the footer for each one you fill.">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {socials.map(({ key, label, hosts }) => {
+                    const value = form.social?.[key] ?? ''
+                    return (
+                      <div key={key}>
+                        <Field
+                          label={label}
+                          placeholder={`${key}.com/yourpage`}
+                          value={value}
+                          onChange={(e) => update({ social: { facebook: '', instagram: '', tiktok: '', youtube: '', ...form.social, [key]: e.target.value } })}
+                        />
+                        {value.trim() !== '' && !isPageOn(hosts, value) && (
+                          <p className="mt-1 text-xs font-bold text-primary">This is not a {label} link. Paste the address of your {label} page.</p>
+                        )}
+                      </div>
+                    )
+                  })}
+                </div>
+              </AdminCard>
+            </div>
+
+            <div className="space-y-4" hidden={tab !== 'delivery'} onInvalidCapture={() => setTab('delivery')}>
+              <AdminCard title="Shipping" hint="Your location decides which delivery rate a customer gets.">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <SelectField label="Shop province" placeholder="Select" options={provinces} value={form.shopProvince} onChange={(e) => update({ shopProvince: e.target.value })} />
+                  <Field label="Shop city" placeholder="e.g. Gujranwala" value={form.shopCity} onChange={(e) => update({ shopCity: e.target.value })} />
+                </div>
+                <RatesFields
+                  title="Delivery charges for all products"
+                  hint="Empty = confirmed on WhatsApp."
+                  value={form.shipping}
+                  onChange={(shipping) => update({ shipping })}
+                />
+                {custom.length > 0 && (
+                  <Toggle
+                    label={`Apply to all (${custom.length} product(s) have their own charges, they will be removed)`}
+                    checked={applyAll}
+                    onChange={setApplyAll}
+                  />
+                )}
+              </AdminCard>
+
+              {STOCK_ENABLED && (
+                <AdminCard title="Stock" hint="Products at or below this quantity are shown as low stock.">
+                  <Field
+                    label="Low stock limit" type="number" min={0} step={1}
+                    value={form.lowStock ?? DEFAULT_LOW_STOCK}
+                    onChange={(e) => update({ lowStock: Number(e.target.value) })}
+                  />
+                </AdminCard>
+              )}
+            </div>
+
+            <div className="space-y-4" hidden={tab !== 'website'} onInvalidCapture={() => setTab('website')}>
+              <AdminCard title="Home page slider" hint="The big photos at the top of the home page. Open a slide to change it.">
+                <SlidesEditor
+                  slides={heroSlides(form)}
+                  onChange={(change) => {
+                    setForm((f) => ({ ...f, slides: change(heroSlides(f)), heroImage: '' }))
+                    setSaved(false)
+                  }}
+                />
+                <Field
+                  label="Seconds on each slide (0 = do not move by itself)" type="number" min={0} max={30} step={0.5}
+                  value={form.slideSeconds ?? DEFAULT_SLIDE_SECONDS}
+                  onChange={(e) => update({ slideSeconds: Number(e.target.value) })}
+                />
+              </AdminCard>
+
+              <AdminCard title="Page photos">
+                <PhotoPicker label="About page photo" value={form.aboutImage || photos.about} onChange={(aboutImage) => update({ aboutImage })} />
+                <PhotoPicker label="Contact card photo (home page)" value={form.contactImage || photos.contact} onChange={(contactImage) => update({ contactImage })} />
+              </AdminCard>
+            </div>
+
+            <div className="sticky bottom-2 flex items-center gap-4 rounded-lg border bg-card p-3 shadow-lg">
+              <Button type="submit" size="xl" disabled={busy}>{busy ? 'Saving…' : 'Save settings'}</Button>
+              {saved && <p className="font-semibold text-primary" role="status">Saved.</p>}
+              {error && <p className="font-bold" role="alert">{error}</p>}
+            </div>
+          </form>
+
+          {tab === 'password' && <ChangePassword />}
+        </div>
+      </div>
     </div>
   )
 }

@@ -1,4 +1,4 @@
-// Home page slider. Add, remove or reorder slides here.
+// Starting slides. The admin changes them in Admin -> Settings.
 export const slides = [
   { image: '/images/hero4.jpeg', eyebrow: 'The Signature Collection', title: 'Elegance', accent: 'in Your Pocket.', text: 'Luxury design. Lasting quality.', to: '/shop' },
   { image: '/images/hero3.jpeg', eyebrow: 'The Black Edit', title: 'Quiet', accent: 'Confidence.', text: 'Clean black wallets for every day.', to: '/category/men' },

@@ -8,6 +8,7 @@ type Props = {
   slideClassName?: string // width of one slide
   loop?: boolean // endless in both directions (full width slides only)
   autoPlay?: boolean
+  seconds?: number // time on each slide when playing by itself
   dots?: boolean
   thumbnails?: string[]
   className?: string
@@ -16,7 +17,7 @@ type Props = {
 const arrow = 'glass hover-brand absolute top-1/2 z-10 hidden size-11 -translate-y-1/2 place-items-center rounded-full text-foreground sm:grid'
 
 /** Swipe with a finger (native scrolling), or tap the arrows, dots or thumbnails. */
-export default function Slider({ children, label, slideClassName = 'w-full', loop, autoPlay, dots, thumbnails, className }: Props) {
+export default function Slider({ children, label, slideClassName = 'w-full', loop, autoPlay, seconds = 4.5, dots, thumbnails, className }: Props) {
   const track = useRef<HTMLDivElement>(null)
   const settle = useRef<ReturnType<typeof setTimeout>>(undefined)
   const [position, setPosition] = useState(0) // which element of the track is in view
@@ -72,7 +73,7 @@ export default function Slider({ children, label, slideClassName = 'w-full', loo
 
   useEffect(() => {
     if (!autoPlay || touching || count < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const timer = setTimeout(() => move(1), 4500)
+    const timer = setTimeout(() => move(1), seconds * 1000)
     return () => clearTimeout(timer)
   })
 

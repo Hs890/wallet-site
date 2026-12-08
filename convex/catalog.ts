@@ -63,6 +63,10 @@ export const deleteProduct = mutation({
     await requireAdmin(ctx)
     const old = await ctx.db.query('products').withIndex('by_pid', (q) => q.eq('id', id)).first()
     if (old) await ctx.db.delete(old._id)
+    for (const approved of [true, false]) {
+      const reviews = await ctx.db.query('reviews').withIndex('by_product', (q) => q.eq('productId', id).eq('approved', approved)).take(500)
+      for (const review of reviews) await ctx.db.delete(review._id)
+    }
   },
 })
 
