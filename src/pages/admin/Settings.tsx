@@ -42,6 +42,7 @@ export default function SettingsPage() {
   const tab = tabs.find((t) => t.key === params.get('tab'))?.key ?? 'shop'
   const setTab = (key: string) => setParams({ tab: key }, { replace: true })
 
+  const popup = { on: false, title: '', text: '', button: '', image: '', ...form.popup }
   const update = (changes: Partial<Settings>) => {
     setForm((f) => ({ ...f, ...changes }))
     setSaved(false)
@@ -172,6 +173,14 @@ export default function SettingsPage() {
                 value={form.announcement ?? defaultAnnouncement}
                 onChange={(e) => update({ announcement: e.target.value })}
               />
+            </AdminCard>
+
+            <AdminCard title="Pop-up message" hint="A message that opens once when a visitor comes to the website, for example “Sale is live”. Switch it off any time.">
+              <Toggle label="Show the pop-up" checked={form.popup?.on ?? false} onChange={(on) => update({ popup: { ...popup, on } })} />
+              <Field label="Title" maxLength={60} placeholder="Sale is live!" value={popup.title} onChange={(e) => update({ popup: { ...popup, title: e.target.value } })} />
+              <TextField label="Message" rows={3} maxLength={300} placeholder="Up to 20% off on selected wallets. Limited time." value={popup.text} onChange={(e) => update({ popup: { ...popup, text: e.target.value } })} />
+              <PhotoPicker label="Photo (optional)" value={popup.image ?? ''} onChange={(image) => update({ popup: { ...popup, image } })} />
+              <Field label="Button text (empty = no button, opens the shop)" maxLength={20} placeholder="Shop now" value={popup.button} onChange={(e) => update({ popup: { ...popup, button: e.target.value } })} />
             </AdminCard>
 
             <AdminCard title="Page photos">

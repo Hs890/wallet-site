@@ -51,6 +51,7 @@ export type Settings = {
   slides?: Slide[]
   slideSeconds?: number // 0 = no automatic scrolling
   announcement?: string // one message per line. Empty = no bar
+  popup?: { on: boolean; title: string; text: string; button: string; image?: string } // button empty = no button
   payments?: string[] // no longer used; kept so old saved settings still load
   aboutImage?: string
   contactImage?: string

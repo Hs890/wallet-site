@@ -6,6 +6,7 @@ import Announcement from './Announcement'
 import CartDrawer from './CartDrawer'
 import Footer from './Footer'
 import Header from './Header'
+import Popup from './Popup'
 import WhatsAppChat from './WhatsAppChat'
 
 export default function SiteLayout() {
@@ -29,6 +30,7 @@ export default function SiteLayout() {
       <Footer />
       <CartDrawer />
       <WhatsAppChat />
+      <Popup />
     </div>
   )
 }

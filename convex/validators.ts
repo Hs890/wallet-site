@@ -39,6 +39,7 @@ export const settings = v.object({
   slideSeconds: v.optional(v.number()), // 0 = the photos do not move by themselves
   announcement: v.optional(v.string()), // lines of the top bar. Empty = no bar
   payments: v.optional(v.array(v.string())),
+  popup: v.optional(v.object({ on: v.boolean(), title: v.string(), text: v.string(), button: v.string(), image: v.optional(v.string()) })), // message shown when the website opens
   aboutImage: v.optional(v.string()),
   contactImage: v.optional(v.string()),
   lowStock: v.optional(v.number()),

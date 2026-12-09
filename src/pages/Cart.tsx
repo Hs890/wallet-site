@@ -1,4 +1,4 @@
-import { ArrowLeftIcon, ArrowUUpLeftIcon, ShieldCheckIcon, TrashIcon, WhatsappLogoIcon } from '@phosphor-icons/react'
+import { ArrowLeftIcon, ArrowUUpLeftIcon, ChatCircleTextIcon, PackageIcon, ShieldCheckIcon, TrashIcon, TruckIcon, WhatsappLogoIcon } from '@phosphor-icons/react'
 import { useState, type ChangeEvent, type SubmitEvent } from 'react'
 import ButtonLink from '@/components/common/ButtonLink'
 import CartLine from '@/components/common/CartLine'
@@ -118,6 +118,26 @@ export default function Cart() {
           </ul>
         </aside>
       </div>
+
+      <section className="mt-12">
+        <h2 className="eyebrow mb-4 text-center">How your order works</h2>
+        <ol className="grid gap-4 sm:grid-cols-3">
+          {[
+            [ChatCircleTextIcon, 'Send on WhatsApp', 'Press the order button. Your cart and details open in WhatsApp for you.'],
+            [ShieldCheckIcon, 'We confirm with you', 'We check colour, address and delivery charges with you before anything is sent.'],
+            [TruckIcon, 'Delivered to your door', 'Your wallet is packed carefully and delivered across Pakistan. Pay as agreed on WhatsApp.'],
+          ].map(([Icon, title, text], i) => {
+            const StepIcon = Icon as typeof PackageIcon
+            return (
+              <li key={i} className="glass rounded-2xl p-5">
+                <span className="grid size-10 place-items-center rounded-full bg-primary text-primary-foreground"><StepIcon size={20} /></span>
+                <p className="mt-3 font-extrabold">{i + 1}. {title as string}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{text as string}</p>
+              </li>
+            )
+          })}
+        </ol>
+      </section>
     </>
   )
 }
