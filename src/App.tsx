@@ -1,3 +1,4 @@
+import Loader from '@/components/common/Loader'
 import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import ScrollToTop from '@/components/layout/ScrollToTop'
@@ -26,7 +27,7 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
-      <Suspense fallback={<p className="p-8">Loading…</p>}>
+      <Suspense fallback={<Loader />}>
       <Routes>
         <Route element={<SiteLayout />}>
           <Route index element={<Home />} />

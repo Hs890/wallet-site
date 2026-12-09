@@ -1,3 +1,4 @@
+import Loader from '@/components/common/Loader'
 import { useAuthActions } from '@convex-dev/auth/react'
 import { ArrowSquareOutIcon, GearIcon, PackageIcon, SignOutIcon, SquaresFourIcon, StarIcon, TagIcon } from '@phosphor-icons/react'
 import { useConvexAuth, useQuery } from 'convex/react'
@@ -24,7 +25,7 @@ export default function AdminLayout() {
   const { signOut } = useAuthActions()
 
   if (!isLoading && !isAuthenticated) return <Navigate to="/admin/login" replace />
-  if (isLoading || isAdmin === undefined || !ready) return <p className="p-8">Loading…</p>
+  if (isLoading || isAdmin === undefined || !ready) return <Loader className="min-h-screen" />
 
   if (!isAdmin) {
     return (

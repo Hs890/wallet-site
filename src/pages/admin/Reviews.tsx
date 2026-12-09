@@ -1,3 +1,4 @@
+import Loader from '@/components/common/Loader'
 import { CheckIcon, EyeSlashIcon, TrashIcon } from '@phosphor-icons/react'
 import { useMutation, useQuery } from 'convex/react'
 import { useState } from 'react'
@@ -44,7 +45,7 @@ export default function Reviews() {
   const [filter, setFilter] = useState<(typeof filters)[number]>('All')
   const { error, run } = useAction()
 
-  if (!reviews) return <p>Loading…</p>
+  if (!reviews) return <Loader className="min-h-40" />
 
   const waiting = reviews.filter((r) => !r.approved).length
   const visible = reviews.filter((r) => filter === 'All' || r.approved === (filter === 'Approved'))

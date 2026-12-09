@@ -1,3 +1,4 @@
+import Loader from '@/components/common/Loader'
 import { Outlet, useLocation } from 'react-router-dom'
 import Container from '@/components/common/Container'
 import { useCatalog } from '@/store/catalog'
@@ -18,7 +19,7 @@ export default function SiteLayout() {
       <Header />
       <main className="flex-1">
         {!ready ? (
-          <p className="grid min-h-[60vh] place-items-center" role="status">Loading…</p>
+          <Loader />
         ) : isHome ? (
           <Outlet />
         ) : (
