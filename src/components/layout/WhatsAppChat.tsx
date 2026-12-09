@@ -31,7 +31,9 @@ export default function WhatsAppChat() {
           className="flex max-h-[75dvh] w-[calc(100vw-2rem)] max-w-sm animate-in flex-col overflow-hidden rounded-2xl border bg-background shadow-2xl fade-in slide-in-from-bottom-4"
         >
           <div className="flex items-center gap-3 bg-foreground p-4 text-background">
-            <img src="/logo-mark-light.png" alt="" className="h-9" />
+            <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-[#25D366] text-white">
+              <WhatsappLogoIcon size={26} weight="fill" />
+            </span>
             <div className="flex-1">
               <p className="font-bold">{siteName}</p>
               <p className="text-xs opacity-70">We reply on WhatsApp</p>

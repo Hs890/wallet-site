@@ -12,7 +12,7 @@ export default function ProductGallery({ images, name }: { images: string[]; nam
 
   return (
     <div className="min-w-0">
-      <Slider label={`${name} photos`} thumbnails={images}>
+      <Slider label={`${name} photos`} loop thumbnails={images} sideThumbnails>
         {images.map((src) => (
           <button key={src} type="button" className="block w-full cursor-zoom-in" onClick={() => setFull(src)}>
             <ProductImage src={src} alt={name} className="rounded-3xl" />

@@ -110,3 +110,20 @@
     }
   }
 }
+
+/* Moving text bar at the top. It stops when the mouse is over it. */
+@utility marquee {
+  animation: marquee 45s linear infinite;
+  &:hover {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}

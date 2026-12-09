@@ -5,7 +5,7 @@ import AdminCard from '@/components/admin/AdminCard'
 import AdminHeader from '@/components/admin/AdminHeader'
 import ChangePassword from '@/components/admin/ChangePassword'
 import Toggle from '@/components/admin/Toggle'
-import { Field } from '@/components/common/Field'
+import { Field, TextField } from '@/components/common/Field'
 import RatesFields from '@/components/common/RatesFields'
 import SelectField from '@/components/common/SelectField'
 import { useAction } from '@/components/common/useAction'
@@ -15,6 +15,7 @@ import PhotoPicker from '@/components/admin/PhotoPicker'
 import SlidesEditor from '@/components/admin/SlidesEditor'
 import { photos } from '@/data/photos'
 import { DEFAULT_SLIDE_SECONDS, heroSlides } from '@/lib/hero'
+import { defaultAnnouncement } from '@/lib/announcement'
 import { isPageOn, socials } from '@/lib/social'
 import { DEFAULT_LOW_STOCK, STOCK_ENABLED } from '@/lib/stock'
 import { cn } from '@/lib/utils'
@@ -94,7 +95,7 @@ export default function SettingsPage() {
                 <Field label="Address" value={form.address} onChange={(e) => update({ address: e.target.value })} />
               </AdminCard>
 
-              <AdminCard title="Social media" hint="Paste your page links. An icon appears in the footer for each one you fill.">
+            <AdminCard title="Social media" hint="Paste your page links. An icon appears in the footer for each one you fill.">
                 <div className="grid gap-4 sm:grid-cols-2">
                   {socials.map(({ key, label, hosts }) => {
                     const value = form.social?.[key] ?? ''
@@ -164,7 +165,16 @@ export default function SettingsPage() {
                 />
               </AdminCard>
 
-              <AdminCard title="Page photos">
+              <AdminCard title="Top bar" hint="The moving text at the very top of the website. One message per line. Leave it empty to hide the bar.">
+              <TextField
+                label="Messages"
+                rows={4}
+                value={form.announcement ?? defaultAnnouncement}
+                onChange={(e) => update({ announcement: e.target.value })}
+              />
+            </AdminCard>
+
+            <AdminCard title="Page photos">
                 <PhotoPicker label="About page photo" value={form.aboutImage || photos.about} onChange={(aboutImage) => update({ aboutImage })} />
                 <PhotoPicker label="Contact card photo (home page)" value={form.contactImage || photos.contact} onChange={(contactImage) => update({ contactImage })} />
               </AdminCard>

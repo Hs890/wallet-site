@@ -37,6 +37,8 @@ export const settings = v.object({
   heroImage: v.string(),
   slides: v.optional(v.array(v.object({ image: v.string(), eyebrow: v.string(), title: v.string(), accent: v.string(), text: v.string(), to: v.string() }))),
   slideSeconds: v.optional(v.number()), // 0 = the photos do not move by themselves
+  announcement: v.optional(v.string()), // lines of the top bar. Empty = no bar
+  payments: v.optional(v.array(v.string())),
   aboutImage: v.optional(v.string()),
   contactImage: v.optional(v.string()),
   lowStock: v.optional(v.number()),

@@ -43,6 +43,20 @@ export const forProduct = query({
   },
 })
 
+/** Number of approved reviews and their average, per product. Used by the product cards. */
+export const summaries = query({
+  args: {},
+  handler: async (ctx) => {
+    const reviews = await ctx.db.query('reviews').withIndex('by_approved', (q) => q.eq('approved', true)).take(2000)
+    const total = new Map<string, { count: number; sum: number }>()
+    for (const { productId, rating } of reviews) {
+      const t = total.get(productId) ?? { count: 0, sum: 0 }
+      total.set(productId, { count: t.count + 1, sum: t.sum + rating })
+    }
+    return [...total].map(([productId, { count, sum }]) => ({ productId, count, average: sum / count }))
+  },
+})
+
 /** Every review, for the admin page. */
 export const all = query({
   args: {},

@@ -1,4 +1,4 @@
-import { HandbagIcon, ListIcon, XIcon } from '@phosphor-icons/react'
+import { CaretDownIcon, HandbagIcon, ListIcon, XIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { headerLinks } from '@/data/site'
@@ -13,6 +13,7 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
 
 export default function Header() {
   const [open, setOpen] = useState(false)
+  const [showCategories, setShowCategories] = useState(false)
   const categories = useCatalog((s) => s.categories)
   const openCart = useCart((s) => s.open)
   const { count } = useCartDetails()
@@ -66,10 +67,15 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav className="glass-nav mx-auto mt-2 flex max-h-[75vh] max-w-7xl animate-in flex-col gap-1 overflow-y-auto rounded-[1.75rem] p-3 fade-in slide-in-from-top-2 lg:hidden">
-          {headerLinks.map(navLink)}
-          <p className="eyebrow mt-3 px-4 text-muted-foreground">Categories</p>
-          {categoryLinks.map(navLink)}
+        <nav className="glass-nav mx-auto mt-2 flex max-h-[75vh] max-w-7xl animate-in flex-col gap-1 overflow-y-auto rounded-[1.75rem] bg-card/95 p-3 fade-in slide-in-from-top-2 lg:hidden">
+          {navLink(home)}
+          {navLink(shop)}
+          <button type="button" aria-expanded={showCategories} onClick={() => setShowCategories(!showCategories)} className="eyebrow hover-brand flex items-center justify-between rounded-full px-4 py-2.5 text-primary">
+            Categories
+            <CaretDownIcon size={14} className={showCategories ? 'rotate-180 transition' : 'transition'} />
+          </button>
+          {showCategories && <div className="ml-4 flex flex-col gap-1 border-l pl-2">{categoryLinks.map(navLink)}</div>}
+          {rest.map(navLink)}
         </nav>
       )}
     </header>

@@ -36,18 +36,18 @@ export default function AdminLayout() {
   }
 
   return (
-    <div className="min-h-screen lg:flex">
-      {/* Phone: logo and two icons on top, five tabs below. Large screen: sidebar. */}
-      <aside className="sticky top-0 z-20 grid grid-cols-[1fr_auto] items-center gap-3 bg-foreground p-3 text-background lg:flex lg:h-screen lg:w-64 lg:shrink-0 lg:flex-col lg:items-stretch lg:gap-4 lg:p-4">
-        <Logo light />
-        <nav className="order-last col-span-2 grid grid-cols-5 gap-1 lg:order-none lg:flex lg:flex-col">
+    <div className="min-h-screen overflow-x-clip lg:flex">
+      {/* Phone: logo and two icons on top, five tabs fixed at the bottom. Large screen: sidebar. */}
+      <aside className="sticky top-0 z-20 flex items-center justify-between gap-3 bg-foreground p-3 text-background lg:flex lg:h-screen lg:w-64 lg:shrink-0 lg:flex-col lg:items-stretch lg:gap-4 lg:p-4">
+        <div className="min-w-0"><Logo light /></div>
+        <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 gap-1 border-t border-background/15 bg-foreground px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 lg:static lg:flex lg:flex-col lg:border-0 lg:bg-transparent lg:p-0">
           {links.map(({ icon: Icon, ...l }) => (
             <NavLink
               key={l.to}
               to={l.to}
               end={l.end}
               className={({ isActive }) =>
-                `${item} max-lg:flex-col max-lg:gap-1 max-lg:px-1 max-lg:py-2 max-lg:min-w-0 max-lg:text-[10px] ${isActive ? 'bg-background text-foreground' : 'hover-brand opacity-75 hover:opacity-100'}`
+                `${item} max-lg:flex-col max-lg:rounded-xl max-lg:gap-1 max-lg:px-1 max-lg:py-2 max-lg:min-w-0 max-lg:text-[10px] ${isActive ? 'bg-background text-foreground' : 'hover-brand opacity-75 hover:opacity-100'}`
               }
             >
               <Icon size={20} /> {l.label}
@@ -64,7 +64,7 @@ export default function AdminLayout() {
         </div>
       </aside>
 
-      <main className="min-w-0 flex-1 p-4 md:p-8">
+      <main className="min-w-0 flex-1 p-4 pb-24 md:p-8 lg:pb-8">
         <Outlet />
       </main>
     </div>

@@ -11,13 +11,14 @@ type Props = {
   seconds?: number // time on each slide when playing by itself
   dots?: boolean
   thumbnails?: string[]
+  sideThumbnails?: boolean // computers: thumbnails in a column on the left
   className?: string
 }
 
 const arrow = 'glass hover-brand absolute top-1/2 z-10 hidden size-11 -translate-y-1/2 place-items-center rounded-full text-foreground sm:grid'
 
 /** Swipe with a finger (native scrolling), or tap the arrows, dots or thumbnails. */
-export default function Slider({ children, label, slideClassName = 'w-full', loop, autoPlay, seconds = 4.5, dots, thumbnails, className }: Props) {
+export default function Slider({ children, label, slideClassName = 'w-full', loop, autoPlay, seconds = 4.5, dots, thumbnails, sideThumbnails, className }: Props) {
   const track = useRef<HTMLDivElement>(null)
   const settle = useRef<ReturnType<typeof setTimeout>>(undefined)
   const [position, setPosition] = useState(0) // which element of the track is in view
@@ -81,12 +82,12 @@ export default function Slider({ children, label, slideClassName = 'w-full', loo
     <section
       aria-label={label}
       aria-roledescription="carousel"
-      className={className}
+      className={cn(className, sideThumbnails && 'lg:flex lg:flex-row-reverse lg:gap-3')}
       onTouchStart={() => setTouching(true)}
       onTouchEnd={() => setTouching(false)}
       onTouchCancel={() => setTouching(false)}
     >
-      <div className="relative">
+      <div className="relative min-w-0 lg:flex-1">
         <div ref={track} onScroll={onScroll} className="no-scrollbar relative flex snap-x snap-mandatory overflow-x-auto">
           {items.map((slide, i) => (
             // copies are hidden from keyboard and screen readers
@@ -118,10 +119,10 @@ export default function Slider({ children, label, slideClassName = 'w-full', loo
       )}
 
       {thumbnails && count > 1 && (
-        <div className="no-scrollbar flex gap-3 overflow-x-auto p-1 pt-3">
+        <div className={cn('no-scrollbar flex gap-3 overflow-x-auto p-1 pt-3', sideThumbnails && 'lg:max-h-[26rem] lg:w-24 lg:shrink-0 lg:flex-col lg:overflow-x-visible lg:overflow-y-auto lg:p-0 lg:pt-0')}>
           {thumbnails.map((src, i) => (
             <button key={src} type="button" aria-label={`Photo ${i + 1}`} onClick={() => goTo(i)} className="shrink-0">
-              <img src={src} alt="" className={cn('h-16 w-24 rounded-md object-cover', i === active ? 'ring-2 ring-primary' : 'opacity-70')} />
+              <img src={src} alt="" className={cn('h-16 w-24 rounded-md object-cover', sideThumbnails && 'lg:h-24 lg:w-24', i === active ? 'ring-2 ring-primary' : 'opacity-70')} />
             </button>
           ))}
         </div>

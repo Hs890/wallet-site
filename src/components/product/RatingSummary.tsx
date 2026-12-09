@@ -11,13 +11,10 @@ export default function RatingSummary({ productId, onClick }: { productId: strin
   return (
     <button
       type="button"
-      onClick={() => {
-        onClick()
-        document.getElementById('reviews')?.scrollIntoView({ behavior: 'smooth' })
-      }}
-      className="hover-brand flex shrink-0 items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-bold"
+      onClick={onClick}
+      className="flex items-center gap-2 text-sm font-bold hover:underline"
     >
-      <Stars rating={average(reviews)} size={14} />
+      <Stars rating={average(reviews)} size={18} />
       {reviews.length ? `${reviews.length} review${reviews.length === 1 ? '' : 's'}` : 'Write a review'}
     </button>
   )

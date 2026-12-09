@@ -20,6 +20,10 @@ export default function Hero() {
           {/* The left edge fades out on desktop */}
           <Photo
             src={slide.image}
+            // only the first photo is needed at once; the others load when the slider gets near them
+            loading={i === 0 ? 'eager' : 'lazy'}
+            fetchPriority={i === 0 ? 'high' : 'auto'}
+            decoding="async"
             className="aspect-3/2 w-full object-cover lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:h-full lg:w-[68%] lg:mask-[linear-gradient(to_right,transparent,black_45%)]"
           />
           <Container className="relative py-10">
